@@ -41,6 +41,16 @@ jobs:
           echo "storeFile=${{ github.workspace }}/key.jks" >> keystore.properties
           echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > ${{ github.workspace }}/key.jks
     
+      - name: Configure Sideload Signing (fallback)
+        if: ${{ env.HAS_SIGNING_KEY != 'true' }}
+        run: |
+          # Without a signature Android refuses the APK ("package appears to be corrupt").
+          # Use the fixed sideload key in ci/ so updates install over the previous build.
+          echo "storePassword=smarttube-sideload" > keystore.properties
+          echo "keyAlias=sideload" >> keystore.properties
+          echo "keyPassword=smarttube-sideload" >> keystore.properties
+          echo "storeFile=${{ github.workspace }}/ci/sideload.jks" >> keystore.properties
+
       - name: Grant Gradle permissions
         run: chmod +x gradlew
 
