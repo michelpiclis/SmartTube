@@ -32,6 +32,8 @@ jobs:
         run: |
           # Keep the original code to make the nightly and original builds interchangeable
           sed -i "s/versionName \"\(.*\)\"/versionName \"\1-nightly-${{ github.run_number }}\"/" smarttubetv/build.gradle
+          # In-app updater compares versionCode: make it grow with every build
+          sed -i "s/versionCode \([0-9]*\)/versionCode $((2483 + ${{ github.run_number }}))/" smarttubetv/build.gradle
           echo "VERSION_NAME=$(grep "versionName" smarttubetv/build.gradle | head -n 1 | awk -F'"' '{print $2}')" >> $GITHUB_OUTPUT
 
       - name: Configure Build Signing
@@ -111,8 +113,23 @@ jobs:
             case "$f" in *armeabi-v7a*) n=SmartTube-v7a.apk;; *) n=SmartTube-arm64.apk;; esac
             cp "$f" "$n"
           done
+          # Manifest read by the app's built-in updater (see update_urls.xml)
+          BASE="https://github.com/${{ github.repository }}/releases/download/latest"
+          cat > smarttube_update.json <<JSON
+          {
+            "package": {
+              "downloadUrl": "$BASE/SmartTube-v7a.apk",
+              "downloadUrlList_armeabi-v7a": ["$BASE/SmartTube-v7a.apk"],
+              "downloadUrlList_arm64-v8a": ["$BASE/SmartTube-arm64.apk"]
+            },
+            "${{ steps.get_version.outputs.VERSION_NAME }}": {
+              "versionCode": $((2483 + ${{ github.run_number }})),
+              "changelog": ["Build #${{ github.run_number }}: $(git log -1 --pretty=%s | tr -d '"\\')"]
+            }
+          }
+          JSON
           gh release delete latest --yes --cleanup-tag -R "${{ github.repository }}" || true
-          gh release create latest SmartTube-v7a.apk SmartTube-arm64.apk -R "${{ github.repository }}" \
+          gh release create latest SmartTube-v7a.apk SmartTube-arm64.apk smarttube_update.json -R "${{ github.repository }}" \
             --title "Latest build" --notes "Automatic build of the latest commit" --target "${{ github.sha }}"
 
       - name: Upload ARM64 APK
