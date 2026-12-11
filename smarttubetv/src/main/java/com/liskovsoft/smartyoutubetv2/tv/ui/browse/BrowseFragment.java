@@ -32,6 +32,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.CrashRestorer;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.presenter.IconHeaderItemPresenter;
@@ -96,7 +97,17 @@ public class BrowseFragment extends BrowseSupportFragment implements BrowseView 
 
         mProgressBarManager.setRootView((ViewGroup) root);
 
+        // Modern scheme: solid dark content area (nothing from behind shows through)
+        if (root != null && isModernScheme()) {
+            root.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.scheme_modern_background));
+        }
+
         return root;
+    }
+
+    private boolean isModernScheme() {
+        MainUIData.ColorScheme scheme = MainUIData.instance(getContext()).getColorScheme();
+        return scheme != null && scheme.nameResId == com.liskovsoft.smartyoutubetv2.common.R.string.color_scheme_modern;
     }
 
     @Override
