@@ -101,6 +101,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
     private float mUIScale;
     private float mVideoGridScale;
     private final List<ColorScheme> mColorSchemes = new ArrayList<>();
+    // Index of the "Modern" scheme in initColorSchemes()
+    private static final int COLOR_SCHEME_MODERN_INDEX = 8;
     private int mColorSchemeIndex;
     private int mChannelCategorySorting;
     private int mPlaylistsStyle;
@@ -421,6 +423,13 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
                 "App.Theme.Leanback.Blue.OLED.Browse",
                 "App.Theme.Leanback.Blue.Preferences",
                 mContext));
+        // Lightweight YouTube TV-like scheme (default)
+        mColorSchemes.add(new ColorScheme(
+                R.string.color_scheme_modern,
+                "App.Theme.Modern.Player",
+                "App.Theme.Modern.Browse",
+                "App.Theme.Modern.Preferences",
+                mContext));
     }
 
     private void restoreState() {
@@ -431,11 +440,11 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         //mIsCardAnimatedPreviewsEnabled = Helpers.parseBoolean(split, 0, true);
         mVideoGridScale = Helpers.parseFloat(split, 1, 1.0f); // 4 cards in a row
         mUIScale = Helpers.parseFloat(split, 2, 1.0f);
-        mColorSchemeIndex = Helpers.parseInt(split, 3, 1);
+        mColorSchemeIndex = Helpers.parseInt(split, 3, COLOR_SCHEME_MODERN_INDEX);
         mIsCardMultilineTitleEnabled = Helpers.parseBoolean(split, 4, true);
         mChannelCategorySorting = Helpers.parseInt(split, 5, CHANNEL_SORTING_LAST_VIEWED);
         mPlaylistsStyle = Helpers.parseInt(split, 6, PLAYLISTS_STYLE_GRID);
-        mCardTitleLinesNum = Helpers.parseInt(split, 7, 1);
+        mCardTitleLinesNum = Helpers.parseInt(split, 7, 2);
         mIsCardTextAutoScrollEnabled = Helpers.parseBoolean(split, 8, true);
         mIsUploadsOldLookEnabled = Helpers.parseBoolean(split, 9, false);
         mIsUploadsAutoLoadEnabled = Helpers.parseBoolean(split, 10, true);

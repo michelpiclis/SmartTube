@@ -46,6 +46,13 @@
     <color name="scheme_blue_background">#33B5E5</color>
     <color name="scheme_blue_background_dark">#207EA1</color>
 
+    <!-- Modern color scheme (YouTube TV-like, lightweight) -->
+    <color name="scheme_modern_background">#0F0F0F</color>
+    <color name="scheme_modern_sidebar">#0A0A0A</color>
+    <color name="scheme_modern_card">#1C1C1C</color>
+    <color name="scheme_modern_accent">#E5322D</color>
+    <color name="scheme_modern_focus">#F1F1F1</color>
+
     <!-- Vineyard -->
     <color name="black_87pc">#77000000</color>
     <color name="primary_dark">#00796B</color>
