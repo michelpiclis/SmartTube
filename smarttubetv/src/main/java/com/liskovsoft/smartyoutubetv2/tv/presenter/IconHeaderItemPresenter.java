@@ -1,7 +1,11 @@
 package com.liskovsoft.smartyoutubetv2.tv.presenter;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +25,7 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.liskovsoft.sharedutils.mylogger.Log;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
@@ -30,6 +35,7 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
     private final int mResId;
     private final String mIconUrl;
     private Drawable mDefaultIcon;
+    private boolean mIsModernScheme;
 
     public IconHeaderItemPresenter(int resId, String iconUrl) {
         mResId = resId;
@@ -46,6 +52,15 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
 
         View view = inflater.inflate(R.layout.icon_header_item, null);
         view.setAlpha(mUnselectedAlpha); // Initialize icons to be at half-opacity.
+
+        mIsModernScheme = isModernScheme(viewGroup.getContext());
+        if (mIsModernScheme) {
+            int padH = dp(viewGroup.getContext(), 12);
+            int padV = dp(viewGroup.getContext(), 8);
+            view.setPadding(padH, padV, padH, padV);
+            // Set here (not in onBind): ItemBridgeAdapter chains the listener that exists at creation time
+            setupPillFocus(view, view.findViewById(R.id.header_icon), view.findViewById(R.id.header_label), mIconUrl == null);
+        }
 
         return new ViewHolder(view);
     }
@@ -83,6 +98,45 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
         if (label != null) {
             label.setText(headerItem.getName());
         }
+    }
+
+    /**
+     * Modern scheme: the focused menu item becomes a white rounded "pill" with dark icon and text.
+     */
+    private static void setupPillFocus(View rootView, ImageView iconView, TextView label, boolean tintIcon) {
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(Color.parseColor("#F1F1F1"));
+        pill.setCornerRadius(dp(rootView.getContext(), 12));
+        int dark = Color.parseColor("#0F0F0F");
+        ColorStateList labelColors = label != null ? label.getTextColors() : null;
+
+        // NOTE: the chained listener may receive a wrapper view, so always style rootView
+        rootView.setOnFocusChangeListener((v, hasFocus) -> {
+            rootView.setBackground(hasFocus ? pill : null);
+            if (label != null) {
+                if (hasFocus) {
+                    label.setTextColor(dark);
+                } else if (labelColors != null) {
+                    label.setTextColor(labelColors);
+                }
+            }
+            if (iconView != null && tintIcon) {
+                if (hasFocus) {
+                    iconView.setColorFilter(dark, PorterDuff.Mode.SRC_IN);
+                } else {
+                    iconView.clearColorFilter();
+                }
+            }
+        });
+    }
+
+    private static boolean isModernScheme(Context context) {
+        MainUIData.ColorScheme scheme = MainUIData.instance(context).getColorScheme();
+        return scheme != null && scheme.nameResId == com.liskovsoft.smartyoutubetv2.common.R.string.color_scheme_modern;
+    }
+
+    private static int dp(Context context, int value) {
+        return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
 
     @Override
