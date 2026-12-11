@@ -863,6 +863,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
             result = TextUtils.concat( result, " ", Video.TERTIARY_TEXT_DELIM, " ", Utils.color(getContext().getString(R.string.badge_live), ContextCompat.getColor(getContext(), R.color.red)));
         }
 
+        // Modern UI: keep the info line short (channel, views, date)
+        if (isModernScheme()) {
+            return result;
+        }
+
         if (getContext() != null && video.likeCount != null) {
             result = TextUtils.concat(result, " ", Video.TERTIARY_TEXT_DELIM, " ", video.likeCount, Helpers.NON_BREAKING_SPACE, Helpers.THUMB_UP); // color of thumb cannot be changed
         }
@@ -876,6 +881,14 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         }
 
         return result;
+    }
+
+    private boolean isModernScheme() {
+        if (getContext() == null) {
+            return false;
+        }
+        MainUIData.ColorScheme scheme = MainUIData.instance(getContext()).getColorScheme();
+        return scheme != null && scheme.nameResId == com.liskovsoft.smartyoutubetv2.common.R.string.color_scheme_modern;
     }
 
     private CharSequence createNextTitle(Video video) {
