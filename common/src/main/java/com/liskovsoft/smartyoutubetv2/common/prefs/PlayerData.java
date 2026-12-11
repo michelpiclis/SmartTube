@@ -812,7 +812,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         mIsLegacyCodecsForced = Helpers.parseBoolean(split, 24, false);
         mSleepTimerHours = Helpers.parseFloat(split, 25, 0);
         // old player tweaks
-        mIsQualityInfoEnabled = Helpers.parseBoolean(split, 28, true);
+        mIsQualityInfoEnabled = Helpers.parseBoolean(split, 28, false);
         mIsSpeedPerVideoEnabled = Helpers.parseBoolean(split, 29, false);
         mAspectRatio = Helpers.parseFloat(split, 30, PlayerEngine.ASPECT_RATIO_DEFAULT);
         mIsGlobalClockEnabled = Helpers.parseBoolean(split, 31, false);

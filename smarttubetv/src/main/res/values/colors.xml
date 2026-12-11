@@ -52,6 +52,7 @@
     <color name="scheme_modern_card">#181818</color>
     <color name="scheme_modern_accent">#E5322D</color>
     <color name="scheme_modern_focus">#F1F1F1</color>
+    <color name="scheme_modern_orb">#303030</color>
 
     <!-- Vineyard -->
     <color name="black_87pc">#77000000</color>

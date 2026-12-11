@@ -7,10 +7,13 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -58,6 +61,7 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
             int padH = dp(viewGroup.getContext(), 12);
             int padV = dp(viewGroup.getContext(), 8);
             view.setPadding(padH, padV, padH, padV);
+            applyModernSizes(view);
             // Set here (not in onBind): ItemBridgeAdapter chains the listener that exists at creation time
             setupPillFocus(view, view.findViewById(R.id.header_icon), view.findViewById(R.id.header_label), mIconUrl == null);
         }
@@ -128,6 +132,30 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
                 }
             }
         });
+    }
+
+    /**
+     * Modern scheme: thinner look like a regular menu (smaller icon, lighter text, more space).
+     */
+    private static void applyModernSizes(View view) {
+        Context context = view.getContext();
+        View icon = view.findViewById(R.id.header_icon);
+        if (icon != null && icon.getLayoutParams() != null) {
+            icon.getLayoutParams().width = dp(context, 24);
+            icon.getLayoutParams().height = dp(context, 24);
+        }
+        TextView label = view.findViewById(R.id.header_label);
+        if (label != null) {
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+            if (label.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) label.getLayoutParams();
+                lp.setMarginStart(dp(context, 18));
+                lp.topMargin = dp(context, 1);
+            }
+        }
+        if (view instanceof LinearLayout) {
+            ((LinearLayout) view).setGravity(Gravity.CENTER_VERTICAL);
+        }
     }
 
     private static boolean isModernScheme(Context context) {
