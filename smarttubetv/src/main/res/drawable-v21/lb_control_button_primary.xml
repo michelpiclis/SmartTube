@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MOD (Modern UI): focused button = soft light disc with a white ring; unfocused = flat -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android" android:constantSize="true">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="#40FFFFFF" />
+            <stroke android:width="3dp" android:color="#F1F1F1" />
+            <size android:height="@dimen/lb_control_button_diameter" android:width="@dimen/lb_control_button_diameter" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="#66FFFFFF" />
+            <size android:height="@dimen/lb_control_button_diameter" android:width="@dimen/lb_control_button_diameter" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#00000000" />
+            <size android:height="@dimen/lb_control_button_diameter" android:width="@dimen/lb_control_button_diameter" />
+        </shape>
+    </item>
+</selector>

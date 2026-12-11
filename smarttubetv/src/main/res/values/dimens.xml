@@ -136,4 +136,7 @@
     <dimen name="tooltip_vertical_padding_mod">6.5dp</dimen>
     <dimen name="tooltip_y_offset_non_touch_mod">0dp</dimen>
     <dimen name="tooltip_y_offset_touch_mod">16dp</dimen>
+    <!-- MOD (Modern UI): bigger round secondary buttons -->
+    <dimen name="lb_control_button_secondary_diameter">56dp</dimen>
+    <dimen name="lb_control_button_secondary_height">56dp</dimen>
 </resources>
