@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       HAS_SIGNING_KEY: ${{ secrets.SIGNING_KEY != '' }}
       HAS_VT_KEY: ${{ secrets.VIRUS_TOTAL_API_KEY != '' }}
@@ -98,6 +100,20 @@ jobs:
 
             echo "| $filename | [![$filename]($badge_url)]($vt_link) | [View Report]($vt_link) |" >> $GITHUB_STEP_SUMMARY
           done
+
+      - name: Publish latest release (for Downloader / direct links)
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd smarttubetv/build/outputs/apk/stbeta/release
+          for f in *_armeabi-v7a.apk *_arm64-v8a.apk; do
+            case "$f" in *armeabi-v7a*) n=SmartTube-v7a.apk;; *) n=SmartTube-arm64.apk;; esac
+            cp "$f" "$n"
+          done
+          gh release delete latest --yes --cleanup-tag -R "${{ github.repository }}" || true
+          gh release create latest SmartTube-v7a.apk SmartTube-arm64.apk -R "${{ github.repository }}" \
+            --title "Latest build" --notes "Automatic build of the latest commit" --target "${{ github.sha }}"
 
       - name: Upload ARM64 APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

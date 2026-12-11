@@ -21,6 +21,7 @@ import android.animation.ValueAnimator.AnimatorUpdateListener;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -851,7 +852,13 @@ public class PlaybackSupportFragment extends Fragment {
                     color = Color.TRANSPARENT;
                     break;
             }
-            mBackgroundView.setBackground(new ColorDrawable(color));
+            if (mBackgroundType == BG_LIGHT) {
+                // MOD: bottom fade instead of a flat dim; the view alpha fades it together with the controls
+                mBackgroundView.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
+                        new int[]{0xF2000000, 0x99000000, 0x00000000}));
+            } else {
+                mBackgroundView.setBackground(new ColorDrawable(color));
+            }
             setBgAlpha(mBgAlpha);
         }
     }

@@ -111,13 +111,7 @@
         android:id="@+id/playback_fragment_background"
         android:transitionGroup="false"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <!-- MOD: bottom gradient instead of a flat dim (fades together with the controls) -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/player_bottom_scrim"/>
-    </androidx.leanback.widget.NonOverlappingFrameLayout>
+        android:layout_height="match_parent"/>
 
     <androidx.leanback.widget.NonOverlappingFrameLayout
             android:id="@+id/playback_controls_dock"
