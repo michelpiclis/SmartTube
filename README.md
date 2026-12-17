@@ -1,3 +1,31 @@
+# SmartTube Modern (unofficial fork)
+
+> [!NOTE]
+> **Criado pelo Claude / Created by Claude (AI).** Este fork, as mudanças de interface, os ícones, o fluxo de build e esta descrição foram feitos pelo assistente de IA Claude (Anthropic) a pedido do mantenedor do fork, **em cima do app original [SmartTube](https://github.com/yuliskov/SmartTube) de Yuriy Liskov (yuliskov)**. Não é afiliado ao autor original nem é um projeto oficial. Todo o crédito pelo app base é dele e dos contribuidores.
+>
+> This fork, the UI changes, icons, build workflow and this description were made by the AI assistant Claude (Anthropic) at the fork maintainer's request, **on top of the original SmartTube app by yuliskov**. It is not affiliated with the original author or an official project.
+
+### O que muda neste fork / What is different
+- Tema **Modern** (padrão): visual escuro estilo YouTube TV, menu lateral com destaque em pílula, foco em anel nos botões do player
+- Menu lateral enxuto por padrão (Início, Música, Inscrições, Histórico, Playlists, Configurações)
+- Player mais limpo: degradê que some junto com os controles, botões redondos maiores, menos ícones por padrão
+- Novos ícones do app e banner
+- Atualização automática a partir das releases **deste** repositório (`latest`)
+
+### Instalação / Install
+Baixe pelo Downloader ou pelo navegador:
+- TV box de 32 bits (armeabi-v7a): https://github.com/michelpiclis/SmartTube/releases/latest/download/SmartTube-v7a.apk
+- 64 bits (arm64-v8a): https://github.com/michelpiclis/SmartTube/releases/latest/download/SmartTube-arm64.apk
+
+Os APKs são assinados com uma chave pública de teste (`ci/sideload.jks`), só para permitir a instalação; não é a chave do autor original. Os links de download, avisos e instruções **abaixo** são do README original e se referem ao app original, não a este fork.
+
+### Licença / License
+GPL-3.0, como o projeto original. Veja [LICENSE](./LICENSE).
+
+---
+
+# README original (SmartTube, yuliskov)
+
 [<img src="images/badge_fdroid.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/app.smarttube.fdroid/)
 [<img src="images/badge_github.png" alt="Get it on GitHub" height="80">](https://github.com/yuliskov/SmartTube/releases)
 
