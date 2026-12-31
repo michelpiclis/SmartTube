@@ -58,7 +58,6 @@
     <dimen name="lb_search_bar_items_width">600dp</dimen>
 
     <!-- Increase player time text size -->
-    <dimen name="lb_playback_controls_time_text_size">16sp</dimen>
 
     <!-- Multiline description in the player -->
     <integer name="lb_details_description_subtitle_max_lines">2</integer>
@@ -139,4 +138,10 @@
     <!-- MOD (Modern UI): bigger round secondary buttons -->
     <dimen name="lb_control_button_secondary_diameter">56dp</dimen>
     <dimen name="lb_control_button_secondary_height">56dp</dimen>
+    <!-- Modern player: thicker progress bar with a bigger knob -->
+    <dimen name="lb_playback_transport_progressbar_bar_height">6dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_active_bar_height">8dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_active_radius">10dp</dimen>
+    <dimen name="lb_playback_transport_progressbar_height">32dp</dimen>
+    <dimen name="lb_playback_controls_time_text_size">18sp</dimen>
 </resources>
